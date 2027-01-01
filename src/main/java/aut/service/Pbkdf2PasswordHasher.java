@@ -5,11 +5,8 @@ import javax.crypto.spec.PBEKeySpec;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-public final class PasswordUtil {
-    private PasswordUtil() {
-    }
-
-    public static String hash(String password) {
+public final class Pbkdf2PasswordHasher implements PasswordHasher {
+    public String hash(String password) {
         try {
             byte[] salt = new byte[16];
             new SecureRandom().nextBytes(salt);
@@ -21,7 +18,7 @@ public final class PasswordUtil {
         }
     }
 
-    public static boolean verify(String password, String stored) {
+    public boolean verify(String password, String stored) {
         try {
             String[] p = stored.split(":");
             byte[] salt = Base64.getDecoder().decode(p[0]);
